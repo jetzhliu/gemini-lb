@@ -17,9 +17,10 @@ export default {
       .map((key) => key.trim())
       .filter((key) => key);
     const AUTH_KEY = env.AUTH_KEY;
-    const inputAuthKey = request.headers.get('x-goog-api-key');
     const url = new URL(request.url);
     if (url.pathname.startsWith('/v1beta')) {
+      const inputAuthKey = request.headers.get('x-goog-api-key') || url.searchParams.get('key');
+      url.searchParams.delete('key')
       if (apiKeys.length > 0 && AUTH_KEY === inputAuthKey) {
         const randomIndex = Math.floor(Math.random() * apiKeys.length);
         const apiKey = apiKeys[randomIndex];
